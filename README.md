@@ -6,7 +6,7 @@
   <img src="assets/titulo-sobre.svg" width="100%" alt="Sobre mim" />
 </p>
 
-<img src="assets/emblema.svg" width="240" align="right" alt="" />
+<img src="assets/olho.svg" width="250" align="right" alt="" />
 
 **Coordenador de Tecnologia no INSA e na Imodernizar.** Desenvolvo sistemas para a saúde pública, do banco de dados até a interface usada pelas equipes.
 
@@ -25,13 +25,16 @@ Também atuo em **análise de dados** e **melhoria de processos**, levando para 
 </p>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,go,python,html,css,react,nodejs,postgres,supabase,mysql,git,github,vscode,powershell,windows,linux&perline=9&theme=dark" alt="Tecnologias" />
+  <img src="assets/oracle.svg" height="48" alt="Oracle" />
+  <img src="https://skillicons.dev/icons?i=ts,js,go,python,html,css,react,nodejs&theme=dark" height="48" alt="TypeScript, JavaScript, Go, Python, HTML, CSS, React, Node.js" />
+  <br />
+  <img src="https://skillicons.dev/icons?i=postgres,supabase,mysql,git,github,vscode,powershell,windows,linux&theme=dark" height="48" alt="PostgreSQL, Supabase, MySQL, Git, GitHub, VS Code, PowerShell, Windows, Linux" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/ORACLE-0a0000?style=for-the-badge&logo=oracle&logoColor=ff2a2a" />
-  <img src="https://img.shields.io/badge/PL%2FSQL-0a0000?style=for-the-badge&logo=oracle&logoColor=ff2a2a" />
-  <img src="https://img.shields.io/badge/ORACLE%20APEX-0a0000?style=for-the-badge&logo=oracle&logoColor=ff2a2a" />
+  <img src="https://img.shields.io/badge/ORACLE-0a0000?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3QgeD0iMS41IiB5PSI2IiB3aWR0aD0iMjEiIGhlaWdodD0iMTIiIHJ4PSI2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjJhMmEiIHN0cm9rZS13aWR0aD0iMi42Ii8+PC9zdmc+" />
+  <img src="https://img.shields.io/badge/PL%2FSQL-0a0000?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3QgeD0iMS41IiB5PSI2IiB3aWR0aD0iMjEiIGhlaWdodD0iMTIiIHJ4PSI2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjJhMmEiIHN0cm9rZS13aWR0aD0iMi42Ii8+PC9zdmc+" />
+  <img src="https://img.shields.io/badge/ORACLE%20APEX-0a0000?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3QgeD0iMS41IiB5PSI2IiB3aWR0aD0iMjEiIGhlaWdodD0iMTIiIHJ4PSI2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjJhMmEiIHN0cm9rZS13aWR0aD0iMi42Ii8+PC9zdmc+" />
   <img src="https://img.shields.io/badge/AN%C3%81LISE%20DE%20DADOS-0a0000?style=for-the-badge&logo=databricks&logoColor=ff2a2a" />
 </p>
 

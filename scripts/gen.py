@@ -31,7 +31,39 @@ LANGS = [("TypeScript", 71.8), ("Go", 8.5), ("JavaScript", 6.8), ("PL/pgSQL", 5.
 LANG_COL = ["#ff2a2a", "#c1121f", "#8b0000", "#e85d5d", "#5c0008", "#b33a3a", "#3a0005"]
 
 
-def svg(w, h, body, extra_defs=""):
+def crt_parts(w, h, seed=0):
+    """Overlay CRT: linhas de varredura, faixa rolando, cintilação e fatia com glitch."""
+    d1, d2 = 2.3 + seed * 0.7, 5 + seed * 1.3
+    defs = f'''
+ <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".45"/></pattern>
+ <linearGradient id="rollg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2a2a" stop-opacity="0"/><stop offset=".5" stop-color="#ff6b6b" stop-opacity=".10"/><stop offset="1" stop-color="#ff2a2a" stop-opacity="0"/></linearGradient>
+ <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+ <clipPath id="sl"><rect x="0" y="0" width="{w}" height="10">
+   <animate attributeName="y" dur="{d2}s" repeatCount="indefinite" calcMode="discrete" values="-20;{h*.18:.0f};-20;{h*.55:.0f};-20;-20;{h*.8:.0f};-20;-20;-20"/>
+   <animate attributeName="height" dur="{d1}s" repeatCount="indefinite" calcMode="discrete" values="6;14;4;22;8"/>
+ </rect></clipPath>
+ <style>
+  .flick{{animation:fl 4s steps(1) infinite}}
+  @keyframes fl{{0%,100%{{opacity:1}}7%{{opacity:.86}}8%{{opacity:1}}41%{{opacity:.93}}42%{{opacity:1}}77%{{opacity:.82}}78%{{opacity:1}}}}
+  .roll{{animation:rl 7s linear infinite}}
+  @keyframes rl{{from{{transform:translateY(-80px)}}to{{transform:translateY({h+80}px)}}}}
+  .gl{{animation:gx {d1:.1f}s steps(1) infinite}}
+  @keyframes gx{{0%{{transform:translate(-9px,0)}}25%{{transform:translate(7px,0)}}50%{{transform:translate(-4px,0)}}75%{{transform:translate(12px,0)}}}}
+ </style>'''
+    over = f'''
+<use href="#crtc" class="gl" clip-path="url(#sl)" opacity=".9"/>
+<use href="#crtc" clip-path="url(#sl)" transform="translate(3 0)" style="mix-blend-mode:screen" opacity=".35" fill="#00e5ff"/>
+<rect width="{w}" height="{h}" fill="url(#scan)" pointer-events="none"/>
+<rect class="roll" x="0" y="0" width="{w}" height="80" fill="url(#rollg)" pointer-events="none"/>
+<rect width="{w}" height="{h}" fill="url(#vig)" pointer-events="none"/>'''
+    return defs, over
+
+
+def svg(w, h, body, extra_defs="", crt=False, seed=0):
+    if crt:
+        d, o = crt_parts(w, h, seed)
+        extra_defs += d
+        body = f'<g id="crtc" class="flick">{body}</g>{o}'
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 <defs>
  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG0}"/><stop offset="1" stop-color="{BG1}"/></linearGradient>
@@ -119,29 +151,65 @@ divider()
 
 
 # ---------- emblema: banco de dados vampiro (original) ----------
-def emblem():
-    w, h = 320, 320
-    b = f'<circle cx="160" cy="160" r="150" fill="none" stroke="{DIM}" stroke-width="2"/>'
-    b += f'<circle class="pulse" cx="160" cy="160" r="138" fill="none" stroke="{DEEP}" stroke-dasharray="3 7"/>'
-    # asas
-    wing = "M0 0 q-30 -40 -95 -30 q20 12 14 26 q-16 -6 -30 4 q16 8 12 22 q-14 -4 -24 8 q40 -6 70 14 q20 -10 53 -16z"
-    b += f'<g fill="#1a0003" stroke="{DEEP}" stroke-width="1.5"><path transform="translate(118 150)" d="{wing}"/><path transform="translate(202 150) scale(-1 1)" d="{wing}"/></g>'
-    # cilindro (banco de dados)
-    b += f'<path d="M110 110 L110 220 Q160 245 210 220 L210 110" fill="#120002" stroke="{BLOOD}" stroke-width="2.5"/>'
-    for yy in (147, 184):
-        b += f'<path d="M110 {yy} Q160 {yy+25} 210 {yy}" fill="none" stroke="{DEEP}" stroke-width="2"/>'
-    b += f'<ellipse cx="160" cy="110" rx="50" ry="14" fill="#2a0004" stroke="{BLOOD}" stroke-width="2.5"/>'
-    # olhos
-    for ex in (142, 178):
-        b += f'<ellipse class="pulse" cx="{ex}" cy="160" rx="7" ry="4" fill="{BRIGHT}" filter="url(#gl)"/>'
-    # boca e presas
-    b += f'<path d="M140 190 Q160 200 180 190" stroke="{BLOOD}" stroke-width="2" fill="none"/>'
-    b += f'<path d="M146 192 L150 206 L154 194 Z M166 194 L170 206 L174 192 Z" fill="#fff"/>'
-    b += f'<path class="drip" d="M150 206 q2 6 0 10 q-2 -4 0 -10z" fill="{BRIGHT}"/>'
-    write("emblema.svg", svg(w, h, b))
+def eye_crt():
+    """Monitor CRT com um olho vermelho que pisca, pupila pulsando e glitch."""
+    w, h = 340, 400
+    import random
+    rnd = random.Random(7)
+    b = f'<rect width="{w}" height="{h}" fill="#050000"/>'
+    b += f'<rect x="14" y="14" width="{w-28}" height="{h-28}" rx="26" fill="#0d0001" stroke="#2a0004" stroke-width="3"/>'
+    # cabeçalho tipo terminal
+    b += f'<text x="34" y="46" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{BLOOD}">ORACLE · SOULMV</text>'
+    b += f'<text x="{w-34}" y="46" text-anchor="end" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{BRIGHT}"><tspan class="pulse">● ONLINE</tspan></text>'
+    b += f'<line x1="34" y1="56" x2="{w-34}" y2="56" stroke="{DIM}"/>'
+    # olho
+    cx, cy = w / 2, 160
+    b += f'<g class="blink">'
+    b += f'<path d="M50 {cy} Q{cx} {cy-105} {w-50} {cy} Q{cx} {cy+105} 50 {cy} Z" fill="#1a0003" stroke="{BLOOD}" stroke-width="2.5"/>'
+    b += f'<clipPath id="eyeclip"><path d="M50 {cy} Q{cx} {cy-105} {w-50} {cy} Q{cx} {cy+105} 50 {cy} Z"/></clipPath>'
+    b += f'<g clip-path="url(#eyeclip)"><g class="look">'
+    b += f'<circle cx="{cx}" cy="{cy}" r="56" fill="#5c0008"/>'
+    for i in range(72):
+        a = i * 5 * math.pi / 180
+        r1, r2 = 22 + rnd.random() * 6, 50 + rnd.random() * 6
+        col = BRIGHT if i % 3 else "#ff8a8a"
+        b += f'<line x1="{cx+r1*math.cos(a):.1f}" y1="{cy+r1*math.sin(a):.1f}" x2="{cx+r2*math.cos(a):.1f}" y2="{cy+r2*math.sin(a):.1f}" stroke="{col}" stroke-width="1" opacity=".7"/>'
+    b += f'<circle cx="{cx}" cy="{cy}" r="56" fill="none" stroke="#0a0000" stroke-width="5"/>'
+    b += f'<circle class="pupil" cx="{cx}" cy="{cy}" r="22" fill="#000"/>'
+    b += f'<circle cx="{cx+12}" cy="{cy-14}" r="6" fill="#fff" opacity=".85"/>'
+    b += '</g></g></g>'
+    # linhas de dados
+    y = 278
+    for row in range(5):
+        txt = "".join(rnd.choice("01ABCDEF·:/#") for _ in range(30))
+        b += f'<text x="34" y="{y+row*16}" font-family="{MONO}" font-size="10" letter-spacing="1" fill="{BLOOD if row % 2 else DEEP}"><tspan class="type" style="animation-delay:{row*.4}s">{txt}</tspan></text>'
+    defs = """<style>
+  .blink{transform-box:fill-box;transform-origin:center;animation:bk 6s infinite}
+  @keyframes bk{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.06)}}
+  .look{animation:lk 9s ease-in-out infinite}
+  @keyframes lk{0%,100%{transform:translate(0,0)}30%{transform:translate(-22px,2px)}60%{transform:translate(18px,-3px)}}
+  .pupil{transform-box:fill-box;transform-origin:center;animation:pp 3s ease-in-out infinite}
+  @keyframes pp{50%{transform:scale(1.35)}}
+  .type{animation:ty 2.4s steps(1) infinite}
+  @keyframes ty{0%{opacity:1}50%{opacity:.35}}
+ </style>"""
+    write("olho.svg", svg(w, h, b, extra_defs=defs, crt=True, seed=5))
 
 
-emblem()
+eye_crt()
+
+
+def banner():
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "banner-base.svg"), encoding="utf-8").read()
+    head, rest = src.split("<defs>", 1)
+    defs, rest = rest.split("</defs>", 1)
+    body = rest.rsplit("</svg>", 1)[0]
+    d, o = crt_parts(1200, 340, 6)
+    out = f'{head}<defs>{defs}{d}</defs><g id="crtc" class="flick">{body}</g>{o}</svg>'
+    write("banner.svg", out)
+
+
+banner()
 
 
 # ---------- painel de citação ----------
@@ -188,7 +256,7 @@ def contributions():
     px, py = pts[i_pk]
     b += f'<circle class="pulse" cx="{px:.1f}" cy="{py:.1f}" r="5" fill="none" stroke="{BRIGHT}"/>'
     b += f'<text x="{px+10:.1f}" y="{py+4:.1f}" font-family="{MONO}" font-size="10" fill="{TXT}">pico · {SERIES[i_pk][1]} em 10 jul</text>'
-    write("contribuicoes.svg", svg(w, h, b))
+    write("contribuicoes.svg", svg(w, h, b, crt=True, seed=0))
 
 
 contributions()
@@ -208,7 +276,7 @@ def numbers():
         b += f'<text x="{cx:.1f}" y="44" text-anchor="middle" font-family="{MONO}" font-size="9" letter-spacing="3" fill="{BLOOD}">{k}</text>'
         b += f'<text class="fade" style="animation-delay:{i*.15}s" x="{cx:.1f}" y="96" text-anchor="middle" font-family="{SERIF}" font-size="44" fill="{TXT}">{v}</text>'
     b += f'<text x="28" y="{h-14}" font-family="{MONO}" font-size="8" letter-spacing="2" fill="{DIM}">{UPDATED}</text>'
-    write("numeros.svg", svg(w, h, b))
+    write("numeros.svg", svg(w, h, b, crt=True, seed=1))
 
 
 numbers()
@@ -227,7 +295,7 @@ def top_repos():
         b += f'<rect x="68" y="{y+14}" width="300" height="6" fill="#1a0003"/>'
         b += f'<rect class="grow" style="animation-delay:{i*.12}s" x="68" y="{y+14}" width="{L:.1f}" height="6" fill="url(#hbar)"/>'
         b += f'<text x="{w-28}" y="{y+18}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{BRIGHT}">{n:,}</text>'.replace(",", ".")
-    write("repos-top.svg", svg(w, h, b))
+    write("repos-top.svg", svg(w, h, b, crt=True, seed=2))
 
 
 top_repos()
@@ -253,7 +321,7 @@ def languages():
         b += f'<path d="M265 {y-9} L272 {y-2} L265 {y+5} L258 {y-2} Z" fill="{col}"/>'
         b += f'<text x="284" y="{y+3}" font-family="{SERIF}" font-size="16" fill="{TXT}">{name}</text>'
         b += f'<text x="{w-28}" y="{y+3}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{MUTED}">{str(p).replace(".", ",")}%</text>'
-    write("linguagens.svg", svg(w, h, b))
+    write("linguagens.svg", svg(w, h, b, crt=True, seed=3))
 
 
 languages()
@@ -284,7 +352,7 @@ def moons():
             b += f'<circle cx="{cx:.1f}" cy="100" r="{rr:.1f}" fill="{BLOOD}" opacity="{op:.2f}"/>'
         b += f'<text x="{cx:.1f}" y="152" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{TXT if v else DIM}">{v}</text>'
         b += f'<text x="{cx:.1f}" y="172" text-anchor="middle" font-family="{MONO}" font-size="9" letter-spacing="2" fill="{MUTED}">{meses[k[1]-1]}</text>'
-    write("ciclo-lunar.svg", svg(w, h, b))
+    write("ciclo-lunar.svg", svg(w, h, b, crt=True, seed=4))
 
 
 moons()
