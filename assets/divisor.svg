@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="40" viewBox="0 0 1000 40">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0000"/><stop offset="1" stop-color="#140103"/></linearGradient>
+ <linearGradient id="hbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5c0008"/><stop offset="1" stop-color="#ff2a2a"/></linearGradient>
+ <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2a2a" stop-opacity=".55"/><stop offset="1" stop-color="#ff2a2a" stop-opacity="0"/></linearGradient>
+ <filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <style>
+  .grow{animation:g 1.4s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:left}
+  @keyframes g{from{transform:scaleX(0)}}
+  .draw{stroke-dasharray:4000;stroke-dashoffset:4000;animation:d 3s ease-out forwards}
+  @keyframes d{to{stroke-dashoffset:0}}
+  .fade{animation:f 1.6s ease-out both} @keyframes f{from{opacity:0}}
+  .pulse{animation:p 3.5s ease-in-out infinite} @keyframes p{50%{opacity:.45}}
+  .drip{animation:dr 4s ease-in infinite;transform-box:fill-box;transform-origin:top}
+  @keyframes dr{0%,60%{transform:scaleY(.4)}85%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+ </style>
+ 
+</defs>
+<path d="M20 22 Q40 18 60 22 Q80 26 100 22 Q120 18 140 22 Q160 26 180 22 Q200 18 220 22 Q240 26 260 22 Q280 18 300 22 Q320 26 340 22 Q360 18 380 22 Q400 26 420 22 Q440 18 460 22 Q480 26 500 22 Q520 18 540 22 Q560 26 580 22 Q600 18 620 22 Q640 26 660 22 Q680 18 700 22 Q720 26 740 22 Q760 18 780 22 Q800 26 820 22 Q840 18 860 22 Q880 26 900 22 Q920 18 940 22 Q960 26 980 22" stroke="#5c0008" stroke-width="1.5" fill="none"/><path d="M75 17 L85 27 M85 17 L75 27" stroke="#c1121f" stroke-width="1.5"/><path d="M915 17 L925 27 M925 17 L915 27" stroke="#c1121f" stroke-width="1.5"/><path d="M500 14 q-6 -2 -10 4 q-8 -6 -16 2 q8 0 12 6 q4 -3 8 -1 q2 4 6 4 q4 0 6 -4 q4 -2 8 1 q4 -6 12 -6 q-8 -8 -16 -2 q-4 -6 -10 -4 z" fill="#c1121f"/><path class="drip" style="animation-delay:0s" d="M300 23 q2 6 0 9 q-2 -3 0 -9z" fill="#c1121f"/><path class="drip" style="animation-delay:1.7s" d="M640 23 q2 6 0 9 q-2 -3 0 -9z" fill="#c1121f"/>
+</svg>
