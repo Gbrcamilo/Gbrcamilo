@@ -93,13 +93,11 @@ def heading(slug, kicker, title):
     write(f"titulo-{slug}.svg", svg(w, h, b))
 
 
-heading("sobre", "S O B R E   M I M", "Quem sou eu")
-heading("arsenal", "O   A R S E N A L", "Com o que trabalho")
-heading("atividade", "A T I V I D A D E   N O T U R N A", "Contribuições")
-heading("registro", "O   R E G I S T R O", "Números")
-heading("criptas", "A S   C R I P T A S", "Onde o sangue corre")
-heading("projetos", "R E L Í Q U I A S", "Projetos")
-heading("contato", "I N V O C A Ç Ã O", "Me encontre")
+heading("sobre", "", "Sobre mim")
+heading("arsenal", "", "Tecnologias")
+heading("atividade", "", "Contribuições")
+heading("registro", "", "Números")
+heading("criptas", "", "Repositórios e linguagens")
 
 
 # ---------- divisor ----------
@@ -140,7 +138,6 @@ def emblem():
     b += f'<path d="M140 190 Q160 200 180 190" stroke="{BLOOD}" stroke-width="2" fill="none"/>'
     b += f'<path d="M146 192 L150 206 L154 194 Z M166 194 L170 206 L174 192 Z" fill="#fff"/>'
     b += f'<path class="drip" d="M150 206 q2 6 0 10 q-2 -4 0 -10z" fill="{BRIGHT}"/>'
-    b += f'<text x="160" y="276" text-anchor="middle" font-family="{MONO}" font-size="11" letter-spacing="4" fill="{BLOOD}">SELECT * FROM noite;</text>'
     write("emblema.svg", svg(w, h, b))
 
 
@@ -164,7 +161,6 @@ def quote():
     write("citacao.svg", svg(w, h, b))
 
 
-quote()
 
 
 # ---------- gráfico de contribuições (linha diária) ----------
@@ -221,7 +217,7 @@ numbers()
 # ---------- repositórios mais alimentados ----------
 def top_repos():
     w, h = 490, 330
-    b = panel(w, h, "REPOSITÓRIOS MAIS ALIMENTADOS", "COMMITS")
+    b = panel(w, h, "REPOSITÓRIOS COM MAIS COMMITS", "COMMITS")
     mx = TOP_REPOS[0][2]
     for i, (_, label, n) in enumerate(TOP_REPOS):
         y = 62 + i * 42
@@ -274,7 +270,7 @@ def moons():
     keys = sorted(by)[-12:]
     mx = max(by[k] for k in keys)
     meses = "JAN FEV MAR ABR MAI JUN JUL AGO SET OUT NOV DEZ".split()
-    b = panel(w, h, "CICLO LUNAR", "CONTRIBUIÇÕES POR MÊS")
+    b = panel(w, h, "CONTRIBUIÇÕES POR MÊS")
     step = (w - 80) / len(keys)
     for i, k in enumerate(keys):
         v = by[k]
@@ -303,8 +299,6 @@ def button(slug, label):
     write(f"btn-{slug}.svg", svg(w, h, b))
 
 
-for s, l in [("github", "GITHUB"), ("linkedin", "LINKEDIN"), ("email", "EMAIL"), ("repos", "REPOSITÓRIOS")]:
-    button(s, l)
 
 
 # ---------- rodapé ----------
@@ -315,7 +309,6 @@ def footer():
         s = 1.4 if i == 1 else 1
         b += (f'<path class="pulse" style="animation-delay:{i*.5}s" transform="translate({x} 40) scale({s})" d="M0 -4 q-6 -2 -10 4 q-8 -6 -16 2 q8 0 12 6 q4 -3 8 -1 q2 4 6 4 q4 0 6 -4 q4 -2 8 1 q4 -6 12 -6 q-8 -8 -16 -2 q-4 -6 -10 -4 z" fill="{BLOOD}"/>')
     b += f'<text x="500" y="90" text-anchor="middle" font-family="{SERIF}" font-size="16" fill="{MUTED}">© Gabriel Reis · Minas Gerais, Brasil</text>'
-    b += f'<text x="500" y="110" text-anchor="middle" font-family="{MONO}" font-size="9" letter-spacing="4" fill="{DIM}">FEITO NA CALADA DA NOITE</text>'
     write("rodape.svg", svg(w, h, b))
 
 
