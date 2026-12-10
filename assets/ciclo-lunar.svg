@@ -7,7 +7,7 @@
  <style>
   .grow{animation:g 1.4s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:left}
   @keyframes g{from{transform:scaleX(0)}}
-  .draw{stroke-dasharray:4000;stroke-dashoffset:4000;animation:d 3s ease-out forwards}
+  .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:d 3s ease-out forwards}
   @keyframes d{to{stroke-dashoffset:0}}
   .fade{animation:f 1.6s ease-out both} @keyframes f{from{opacity:0}}
   .pulse{animation:p 3.5s ease-in-out infinite} @keyframes p{50%{opacity:.45}}

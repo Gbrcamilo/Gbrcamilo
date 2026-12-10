@@ -41,7 +41,7 @@ def svg(w, h, body, extra_defs=""):
  <style>
   .grow{{animation:g 1.4s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:left}}
   @keyframes g{{from{{transform:scaleX(0)}}}}
-  .draw{{stroke-dasharray:4000;stroke-dashoffset:4000;animation:d 3s ease-out forwards}}
+  .draw{{stroke-dasharray:1;stroke-dashoffset:1;animation:d 3s ease-out forwards}}
   @keyframes d{{to{{stroke-dashoffset:0}}}}
   .fade{{animation:f 1.6s ease-out both}} @keyframes f{{from{{opacity:0}}}}
   .pulse{{animation:p 3.5s ease-in-out infinite}} @keyframes p{{50%{{opacity:.45}}}}
@@ -180,7 +180,7 @@ def contributions():
         yy = y0 + (y1 - y0) * k / 3
         b += f'<line x1="{x0}" x2="{x1}" y1="{yy:.1f}" y2="{yy:.1f}" stroke="#1f0204"/>'
     b += f'<path class="fade" d="{line} L{x1} {y1} L{x0} {y1} Z" fill="url(#area)"/>'
-    b += f'<path class="draw" d="{line}" fill="none" stroke="{BRIGHT}" stroke-width="1.4" filter="url(#gl)"/>'
+    b += f'<path class="draw" pathLength="1" d="{line}" fill="none" stroke="{BRIGHT}" stroke-width="1.4" filter="url(#gl)"/>'
     # meses
     meses = "JAN FEV MAR ABR MAI JUN JUL AGO SET OUT NOV DEZ".split()
     for i, (d, _) in enumerate(SERIES):
